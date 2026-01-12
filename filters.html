@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Filters</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="main.js"></script>
+    <link rel="icon" href="icons/logo.png" type="image/png">
+</head>
+<body onload="loadFilters()"> 
+    
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="filters.html" class="active">Filters</a>
+            <a href="graphs.html">Graphs</a>
+            <a href="about.html">About</a>
+        </nav>
+        <h1>Filter Expenses</h1>
+    </header>
+
+    <main>
+        <div id="filtersContainer">
+            
+            <div class="filter-group">
+                <label for="filterYearBox">Year:</label>
+                <select id="filterYearBox" onchange="applyFilters()">
+                    <option value="">All Years</option>
+                    </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterMonthBox">Month:</label>
+                <select id="filterMonthBox" onchange="applyFilters()">
+                    <option value="">All Months</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterDateBox">Specific Date:</label>
+                <input type="date" id="filterDateBox" onchange="applyFilters()">
+            </div>
+
+            <div class="filter-group">
+                <label for="filterPriceBox">Max Price:</label>
+                <input type="number" id="filterPriceBox" placeholder="Enter max amount" oninput="applyFilters()">
+            </div>
+
+            <div class="filter-group">
+                <label>&nbsp;</label> <button onclick="resetFilters()" class="reset-btn">Clear Filters</button>
+            </div>
+            
+        </div>
+
+        <hr>
+
+        <h3>Results</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="filteredTableBody">
+                </tbody>
+        </table>
+    </main>
+
+</body>
+</html>

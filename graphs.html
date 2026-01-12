@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Graphs & Reports</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script defer src="main.js"></script>
+    <link rel="icon" href="icons/logo.png" type="image/png">
+</head>
+<body onload="loadGraphs()"> 
+
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="filters.html">Filters</a>
+            <a href="graphs.html" class="active">Graphs</a>
+            <a href="about.html">About</a>
+        </nav>
+        <h1>Graphs & Reports</h1>
+    </header>
+
+    <main>
+        <h3 id="noDataMessage" class="error-message hidden">No data available. Please add expenses first.</h3>
+
+        <div id="chartsContainer">
+            <div class="chart-wrapper">
+                <h3>Expenses by Category</h3>
+                <canvas id="pieChartBox"></canvas> 
+            </div>
+
+            <hr>
+
+            <div class="chart-wrapper">
+                <h3>Expenses by Time</h3>
+                <canvas id="barChartBox"></canvas>
+            </div>
+        </div>
+
+        <hr>
+
+        <div id="exportButtonsContainer">
+            <h3>Export Data</h3>
+            <button onclick="exportToPDF()">Download PDF Report</button>
+            <button onclick="exportToCSV()">Download CSV File</button>
+        </div>
+    </main>
+
+</body>
+</html>
